@@ -252,6 +252,7 @@
     .hs-bg { opacity: 0; transition: opacity 1.4s ease; backface-visibility: hidden; }
     .hs-bg.is-on { opacity: 1; animation: hsZoom 9s ease-out both; }
     .hs-bg--brand { background: radial-gradient(55% 60% at 50% 45%, rgba(45, 91, 255, .45), transparent 70%), radial-gradient(40% 40% at 80% 85%, rgba(255, 176, 32, .14), transparent 70%), var(--bg); }
+    .hs-bg[data-slide="1"] { object-position: 72% center; }
     @keyframes hsZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
     .hero__fg { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) + clamp(1rem, 4vh, 3rem)) 0 clamp(1.5rem, 5vh, 3.5rem); }
     .hero__content { display: flex; flex-direction: column; align-items: center; gap: clamp(1.1rem, 3vh, 1.75rem); text-align: center; }
@@ -326,6 +327,14 @@
     .svc--rev .svc__media { order: 2; }
     .svc__media { position: relative; aspect-ratio: 4 / 3; border-radius: 1.25rem; overflow: hidden; background: var(--navy); }
     .svc__media img { width: 100%; height: 100%; object-fit: cover; }
+    .svc__media--product { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+    .svc__media--product > img { object-fit: contain; padding: 5% 5.5rem 5% 5%; }
+    .svc__media--solo > img { padding: 5%; }
+    .svc__thumbs { position: absolute; right: 1rem; top: 50%; translate: 0 -50%; z-index: 1; display: flex; flex-direction: column; gap: .45rem; }
+    .svc__thumbs button { width: 3.4rem; height: 3.4rem; border-radius: .6rem; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line); opacity: .6; transition: opacity .25s, box-shadow .25s; }
+    .svc__thumbs button:hover, .svc__thumbs button.is-active { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+    .svc__thumbs img { width: 100%; height: 100%; object-fit: contain; }
+    @media (hover: hover) { .svc__media--product > img { transition: opacity .5s, transform 1.2s var(--ease); } .svc:hover .svc__media--product > img { transform: scale(1.03); } }
     .svc__badge { position: absolute; left: 1rem; bottom: 1rem; padding: .45rem .8rem; border-radius: 999px; font-size: .75rem; font-weight: 500; letter-spacing: .04em; color: #fff; background: rgba(8, 21, 39, .8); }
     .svc__body .eyebrow { margin-bottom: .9rem; }
     .svc__body .h3 { color: var(--navy); font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
@@ -498,6 +507,10 @@
       .center-cta { margin-top: 2.5rem; }
 
       .svc { gap: 1.5rem; }
+      .svc__media--product > img { padding: 5% 4rem 5% 4%; }
+      .svc__media--solo > img { padding: 5%; }
+      .svc__thumbs { right: .6rem; gap: .35rem; }
+      .svc__thumbs button { width: 2.6rem; height: 2.6rem; }
       .svc + .svc { margin-top: 3.5rem; }
       .svc__body .h3 { font-size: 1.4rem; }
       .svc__body > p { font-size: .92rem; }
@@ -595,7 +608,7 @@
     <section class="hero" id="inicio">
       <div class="hero__media">
         <img class="hero__img hs-bg is-on" data-slide="0" src="/img/hero-vinedo-1280.webp" srcset="/img/hero-vinedo-768.webp 768w, /img/hero-vinedo-1280.webp 1280w, /img/hero-vinedo-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async" width="1920" height="1280" />
-        <img class="hero__img hs-bg" data-slide="1" src="/img/camara-solar-parcela-1000.webp" srcset="/img/camara-solar-parcela-600.webp 600w, /img/camara-solar-parcela-1000.webp 1000w" sizes="100vw" alt="" loading="lazy" fetchpriority="low" decoding="async" width="1000" height="746" />
+        <img class="hero__img hs-bg" data-slide="1" src="/img/hero-camara-campo-1200.webp" srcset="/img/hero-camara-campo-800.webp 800w, /img/hero-camara-campo-1200.webp 1200w, /img/hero-camara-campo-1800.webp 1800w" sizes="100vw" alt="" loading="lazy" fetchpriority="low" decoding="async" width="1800" height="1013" />
         <img class="hero__img hs-bg" data-slide="2" src="/img/camara-solar-casa-1000.webp" srcset="/img/camara-solar-casa-600.webp 600w, /img/camara-solar-casa-1000.webp 1000w" sizes="100vw" alt="" loading="lazy" fetchpriority="low" decoding="async" width="1000" height="716" />
         <div class="hero__img hs-bg hs-bg--brand" data-slide="3" aria-hidden="true"></div>
         <div class="hero__shade"></div>
@@ -691,8 +704,13 @@
         </div>
 
         <article class="svc" data-reveal>
-          <div class="svc__media">
-            <img src="/img/camara-solar-parcela-1000.webp" srcset="/img/camara-solar-parcela-600.webp 600w, /img/camara-solar-parcela-1000.webp 1000w" sizes="(max-width: 991px) 92vw, 560px" alt="Cámara solar instalada en poste galvanizado en una parcela rural" loading="lazy" decoding="async" width="1000" height="746" data-fade />
+          <div class="svc__media svc__media--product" data-gallery>
+            <img src="/img/producto-camara-solar-1-800.webp" srcset="/img/producto-camara-solar-1-400.webp 400w, /img/producto-camara-solar-1-800.webp 800w" sizes="(max-width: 991px) 92vw, 560px" alt="Cámara solar con panel y batería montada en poste galvanizado" loading="lazy" decoding="async" width="800" height="800" data-fade data-gallery-main />
+            <div class="svc__thumbs" role="group" aria-label="Vistas de la cámara solar">
+              <button type="button" class="is-active" aria-pressed="true" data-gallery-thumb="1" aria-label="Vista lateral izquierda"><img src="/img/producto-camara-solar-1-400.webp" alt="" width="400" height="400" loading="lazy" /></button>
+              <button type="button" aria-pressed="false" data-gallery-thumb="2" aria-label="Vista lateral derecha"><img src="/img/producto-camara-solar-2-400.webp" alt="" width="400" height="400" loading="lazy" /></button>
+              <button type="button" aria-pressed="false" data-gallery-thumb="3" aria-label="Vista frontal"><img src="/img/producto-camara-solar-3-400.webp" alt="" width="400" height="400" loading="lazy" /></button>
+            </div>
             <span class="svc__badge">Servicio principal</span>
           </div>
           <div class="svc__body">
@@ -712,8 +730,8 @@
         </article>
 
         <article class="svc svc--rev" data-reveal>
-          <div class="svc__media">
-            <img src="/img/camara-solar-casa-1000.webp" srcset="/img/camara-solar-casa-600.webp 600w, /img/camara-solar-casa-1000.webp 1000w" sizes="(max-width: 991px) 92vw, 560px" alt="Cámara de seguridad solar instalada en una casa" loading="lazy" decoding="async" width="1000" height="716" data-fade />
+          <div class="svc__media svc__media--product svc__media--solo">
+            <img src="/img/producto-camara-solar-3-800.webp" srcset="/img/producto-camara-solar-3-400.webp 400w, /img/producto-camara-solar-3-800.webp 800w" sizes="(max-width: 991px) 92vw, 560px" alt="Cámara solar con panel, vista frontal" loading="lazy" decoding="async" width="800" height="800" data-fade />
           </div>
           <div class="svc__body">
             <span class="eyebrow">Zonas urbanas</span>
@@ -1047,6 +1065,19 @@
       window.addEventListener('load', function () { bgs.forEach(function (el) { if (el.tagName === 'IMG') el.loading = 'eager'; }); }, { once: true });
       sync();
     })();
+
+    /* ---------- Galería de la cámara (servicios) ---------- */
+    $$('[data-gallery]').forEach(function (g) {
+      var main = $('[data-gallery-main]', g), thumbs = $$('[data-gallery-thumb]', g);
+      thumbs.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var n = b.getAttribute('data-gallery-thumb');
+          main.srcset = '/img/producto-camara-solar-' + n + '-400.webp 400w, /img/producto-camara-solar-' + n + '-800.webp 800w';
+          main.src = '/img/producto-camara-solar-' + n + '-800.webp';
+          thumbs.forEach(function (x) { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+        });
+      });
+    });
 
     /* ---------- Fotos de proyectos ---------- */
     (function () {
