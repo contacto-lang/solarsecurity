@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cámaras solares y postes de luz solares | Santana Security Services</title>
-  <meta name="description" content="Soluciones solares de seguridad en Chile: cámaras solares y postes de luz solares que funcionan sin red eléctrica ni cableado. Diseño, instalación y soporte para parcelas, condominios, empresas, obras e industria." />
-  <meta name="keywords" content="cámaras solares, postes de luz solares, soluciones solares, iluminación solar, cámaras de seguridad solares, seguridad sin red eléctrica, Chile" />
+  <title>Cámaras solares 4G y postes de luz solares | Santana Security Services</title>
+  <meta name="description" content="Soluciones solares de seguridad en Chile: cámaras solares con 4G y postes de luz solares, 100% independientes: sin red eléctrica, sin internet y sin cableado. Diseño, instalación y soporte para parcelas, condominios, empresas, obras e industria." />
+  <meta name="keywords" content="cámaras solares, cámaras solares 4G, cámaras 4G sin internet, cámaras sin WiFi, postes de luz solares, soluciones solares, iluminación solar, cámaras de seguridad solares, seguridad sin red eléctrica, Chile" />
   <!-- PRUEBA: al publicar en el dominio final cambiar a "index, follow, max-image-preview:large" -->
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#071a33" />
@@ -13,10 +13,10 @@
   <meta property="og:locale" content="es_CL" />
   <meta property="og:site_name" content="Santana Security Services" />
   <meta property="og:title" content="Santana Security Services | Soluciones solares de seguridad" />
-  <meta property="og:description" content="Cámaras solares y postes de luz solares: seguridad e iluminación que funcionan con el sol, sin cables ni cuenta de luz." />
+  <meta property="og:description" content="Cámaras solares con 4G y postes de luz solares: 100% independientes, sin luz, sin internet y sin cables." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Santana Security Services | Soluciones solares de seguridad" />
-  <meta name="twitter:description" content="Cámaras solares y postes de luz solares para donde no llega la red eléctrica." />
+  <meta name="twitter:description" content="Cámaras solares 4G y postes de luz solares, 100% independientes de la red eléctrica e internet." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath d='M32 4 L58 15 V33 C58 51 46 64 32 69 C18 64 6 51 6 33 V15 Z' fill='%230B2545'/%3E%3Ccircle cx='32' cy='35' r='12' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='32' cy='35' r='4.5' fill='white'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,12 +32,12 @@
     "@type": "Organization",
     "name": "Santana Security Services",
     "slogan": "Seguridad que funciona con el sol",
-    "description": "Compañía chilena de soluciones solares de seguridad: diseño, instalación y mantenimiento de cámaras solares y postes de luz solares.",
+    "description": "Compañía chilena de soluciones solares de seguridad: diseño, instalación y mantenimiento de cámaras solares con conexión 4G y postes de luz solares, 100% independientes de la red eléctrica e internet.",
     "areaServed": "CL",
     "email": "contacto@santanasecurity.cl",
-    "knowsAbout": ["Cámaras solares", "Postes de luz solares", "Iluminación solar", "Cámaras de seguridad y CCTV"],
+    "knowsAbout": ["Cámaras solares", "Cámaras 4G", "Postes de luz solares", "Iluminación solar", "Cámaras de seguridad y CCTV"],
     "makesOffer": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cámaras solares" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cámaras solares 4G" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Postes de luz solares" } }
     ]
   }
@@ -460,7 +460,11 @@
        SECTORES (banda oscura)
     ========================================================= */
     .sectors { position: relative; overflow: hidden; padding: clamp(5rem, 10vw, 8rem) 0; background: var(--bg); color: var(--white); }
-    .sectors__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .2; }
+    .sectors__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+    .sectors__bg.is-loaded { opacity: .28; }   /* el fade de carga no debe llevarla a 100% */
+    .sectors::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(7, 26, 51, .7), rgba(7, 26, 51, .45) 45%, rgba(7, 26, 51, .8)); }
+    .sectors .container { z-index: 2; }
     .sectors .container { position: relative; }
     .sectors .head .h1 { color: var(--white); }
     .sectors .head p { color: var(--muted); }
@@ -793,7 +797,7 @@
           <li class="dd">
             <button class="dd__toggle" aria-expanded="false">Soluciones <svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
             <div class="dd__panel">
-              <a class="dd__item" href="#camaras-solares"><span class="dd__ic"><svg><use href="#i-sun"/></svg></span><span><span class="dd__title">Cámaras solares</span><span class="dd__sub">Graban sin red eléctrica</span></span></a>
+              <a class="dd__item" href="#camaras-solares"><span class="dd__ic"><svg><use href="#i-sun"/></svg></span><span><span class="dd__title">Cámaras solares 4G</span><span class="dd__sub">Sin luz ni internet: 100% independientes</span></span></a>
               <a class="dd__item" href="#postes-solares"><span class="dd__ic"><svg><use href="#i-lamp"/></svg></span><span><span class="dd__title">Postes de luz solares</span><span class="dd__sub">Iluminación perimetral autónoma</span></span></a>
               <a class="dd__item" href="#soluciones"><span class="dd__ic"><svg><use href="#i-camera"/></svg></span><span><span class="dd__title">Cámaras y CCTV</span><span class="dd__sub">Sistemas conectados a la red</span></span></a>
               <a class="dd__item" href="#soluciones"><span class="dd__ic"><svg><use href="#i-speaker"/></svg></span><span><span class="dd__title">Sirenas y alertas</span><span class="dd__sub">Disuasión sonora y avisos</span></span></a>
@@ -841,12 +845,12 @@
             <div class="hs-slide is-on" data-slide="0" role="group" aria-roledescription="diapositiva" aria-label="1 de 4">
               <span class="hero__tag"><svg aria-hidden="true"><use href="#i-sun"/></svg>Soluciones solares</span>
               <h1 class="h-xl">Seguridad que funciona <span class="sun">con el sol.</span></h1>
-              <p class="hero__lead">Cámaras solares y postes de luz solares para proteger e iluminar donde no llega la red eléctrica. Diseño, instalación y soporte en todo Chile.</p>
+              <p class="hero__lead">Cámaras solares con 4G y postes de luz solares, 100% independientes: sin luz, sin internet y sin cables. Diseño, instalación y soporte en todo Chile.</p>
             </div>
             <div class="hs-slide" data-slide="1" role="group" aria-roledescription="diapositiva" aria-label="2 de 4" aria-hidden="true" inert>
-              <span class="hero__tag"><svg aria-hidden="true"><use href="#i-camera"/></svg>Cámaras solares</span>
+              <span class="hero__tag"><svg aria-hidden="true"><use href="#i-camera"/></svg>Cámaras solares 4G</span>
               <p class="h-xl hs-title">Protección donde <span class="sun">no llega la red.</span></p>
-              <p class="hero__lead">Panel y batería integrados: graban día y noche en parcelas, viñas, bodegas y deslindes, sin tirar cable.</p>
+              <p class="hero__lead">Energía del sol y datos por 4G: no necesitan luz ni internet. Vea en vivo desde el celular parcelas, viñas, bodegas y deslindes.</p>
             </div>
             <div class="hs-slide" data-slide="2" role="group" aria-roledescription="diapositiva" aria-label="3 de 4" aria-hidden="true" inert>
               <span class="hero__tag"><svg aria-hidden="true"><use href="#i-lamp"/></svg>Postes de luz solares</span>
@@ -890,7 +894,7 @@
 
         <div class="container hero__bottom">
           <ul class="points" data-load>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sin cables ni cuenta de luz</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sin luz ni internet: 4G</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Propuesta sin compromiso</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Soporte posterior</li>
           </ul>
@@ -910,7 +914,7 @@
         <div class="head">
           <span class="eyebrow head__eyebrow">Soluciones solares</span>
           <h2 class="h1" data-split>Cámaras y luz, con la energía del sol.</h2>
-          <p>Panel y batería integrados: protegen e iluminan donde no llega la red eléctrica, sin zanjas ni cableado.</p>
+          <p>Equipos 100% independientes: el sol les da energía y el 4G la conexión. Protegen e iluminan donde no llega la red eléctrica ni el internet.</p>
         </div>
 
         <div class="cards__grid cards__grid--feature">
@@ -924,12 +928,12 @@
               </div>
                           </div>
             <div class="card__body">
-              <h3 class="h3">Cámaras solares</h3>
-              <p>Graban día y noche sin conexión a la red eléctrica. Ideales para parcelas, obras, accesos y deslindes.</p>
+              <h3 class="h3">Cámaras solares 4G</h3>
+              <p>100% independientes: energía solar y conexión 4G con chip de datos, sin depender de la luz ni del WiFi del lugar. Ideales para parcelas, obras, accesos y deslindes.</p>
               <ul class="card__list">
                 <li><svg aria-hidden="true"><use href="#i-check"/></svg>Panel solar y batería integrados</li>
-                <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vista en vivo desde el celular</li>
-                <li><svg aria-hidden="true"><use href="#i-check"/></svg>Para sitios sin red eléctrica</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>Conexión 4G: no necesita WiFi ni internet</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vista en vivo desde el celular, esté donde esté</li>
               </ul>
             </div>
           </article>
@@ -976,13 +980,13 @@
       <div class="container">
         <div class="head">
           <h2 class="h1" data-split>Para donde no llega la red.</h2>
-          <p>Cada proyecto se dimensiona según el lugar y las horas de sol de su zona.</p>
+          <p>Sin luz ni internet en el lugar: el sol da la energía y el 4G la conexión. Cada proyecto se dimensiona según las horas de sol de su zona.</p>
         </div>
         <div class="sectors__grid">
           <div class="sector" data-reveal><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><h3>Parcelas y hogares</h3><p>Portones, accesos y deslindes sin tirar cable.</p></div>
           <div class="sector" data-reveal><svg class="ico" aria-hidden="true"><use href="#i-condo"/></svg><h3>Condominios</h3><p>Luz y cámaras para accesos, caminos interiores y áreas comunes.</p></div>
           <div class="sector" data-reveal><svg class="ico" aria-hidden="true"><use href="#i-warehouse"/></svg><h3>Bodegas e industria</h3><p>Perímetros extensos y patios con cobertura autónoma.</p></div>
-          <div class="sector" data-reveal><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg><h3>Obras, agro y faenas</h3><p>Sitios temporales o remotos, sin instalación eléctrica.</p></div>
+          <div class="sector" data-reveal><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg><h3>Obras, agro y faenas</h3><p>Sitios temporales o remotos, sin luz ni internet.</p></div>
         </div>
       </div>
     </section>
@@ -1037,9 +1041,11 @@
       <div class="container">
         <div class="head">
           <h2 class="h1" data-split>¿Por qué solar?</h2>
-          <p>Somos una compañía chilena de soluciones solares de seguridad. Sin obras eléctricas, sin cuenta de luz y con el mismo equipo de principio a fin.</p>
+          <p>Somos una compañía chilena de soluciones solares de seguridad. Equipos 100% independientes: sin obras eléctricas, sin internet fijo y con el mismo equipo de principio a fin.</p>
         </div>
         <div class="values">
+          <div class="value" data-reveal><h3>100% independientes</h3><p>Energía del sol y datos por 4G: no dependen de la luz ni del internet del lugar.</p></div>
+          <div class="value" data-reveal><h3>Vea todo desde el celular</h3><p>Con su chip 4G, las cámaras envían el video en vivo a su teléfono, esté donde esté.</p></div>
           <div class="value" data-reveal><h3>Sin zanjas ni cableado</h3><p>Se instala donde se necesita, sin obras eléctricas ni romper pisos.</p></div>
           <div class="value" data-reveal><h3>Sin cuenta de luz</h3><p>La energía viene del panel, así que los equipos no suman a su consumo eléctrico.</p></div>
           <div class="value" data-reveal><h3>De día y de noche</h3><p>El panel carga la batería durante el día para operar de noche.</p></div>
@@ -1053,17 +1059,17 @@
       <div class="marquee" data-marquee>
         <ul>
           <li><svg aria-hidden="true"><use href="#i-sun"/></svg>Soluciones solares</li>
-          <li><svg aria-hidden="true"><use href="#i-camera"/></svg>Cámaras solares</li>
+          <li><svg aria-hidden="true"><use href="#i-camera"/></svg>Cámaras solares 4G</li>
           <li><svg aria-hidden="true"><use href="#i-lamp"/></svg>Postes de luz solares</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sin zanjas ni cableado</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>100% independientes: sin luz ni internet</li>
           <li><svg aria-hidden="true"><use href="#i-sun"/></svg>Energía del sol, día y noche</li>
           <li><svg aria-hidden="true"><use href="#i-camera"/></svg>Cámaras y CCTV</li>
         </ul>
         <ul aria-hidden="true">
           <li><svg><use href="#i-sun"/></svg>Soluciones solares</li>
-          <li><svg><use href="#i-camera"/></svg>Cámaras solares</li>
+          <li><svg><use href="#i-camera"/></svg>Cámaras solares 4G</li>
           <li><svg><use href="#i-lamp"/></svg>Postes de luz solares</li>
-          <li><svg><use href="#i-check"/></svg>Sin zanjas ni cableado</li>
+          <li><svg><use href="#i-check"/></svg>100% independientes: sin luz ni internet</li>
           <li><svg><use href="#i-sun"/></svg>Energía del sol, día y noche</li>
           <li><svg><use href="#i-camera"/></svg>Cámaras y CCTV</li>
         </ul>
@@ -1108,14 +1114,14 @@
               <label for="c-servicio">Servicio de interés</label>
               <select id="c-servicio" name="servicio" required>
                 <option value="">Seleccione</option>
-                <option>Cámaras solares</option>
+                <option>Cámaras solares 4G</option>
                 <option>Postes de luz solares</option>
-                <option>Cámaras solares + postes de luz</option>
+                <option>Cámaras solares 4G + postes de luz</option>
                 <option>Cámaras y CCTV / sirenas</option>
                 <option>No estoy seguro</option>
               </select>
             </div>
-            <div class="field"><label for="c-mensaje">¿Qué necesita proteger?</label><textarea id="c-mensaje" name="mensaje" placeholder="Ej: parcela en Colina sin luz en el portón. Buscamos 2 cámaras solares y 4 postes de luz en el acceso." required></textarea></div>
+            <div class="field"><label for="c-mensaje">¿Qué necesita proteger?</label><textarea id="c-mensaje" name="mensaje" placeholder="Ej: parcela en Colina sin luz en el portón. Buscamos 2 cámaras solares 4G y 4 postes de luz en el acceso." required></textarea></div>
             <button type="submit" class="btn btn--block"><span class="btn__label">Enviar solicitud</span>
               <span class="btn__icon"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span>
             </button>
@@ -1184,7 +1190,7 @@
     /* ---------- WhatsApp — EDITABLE: número con código país, sin "+" ni espacios ---------- */
     var WHATSAPP_NUMBER = '56912345678';
     var waHref = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' +
-      encodeURIComponent('Hola, quisiera una propuesta de cámaras solares / postes de luz solares de Santana Security Services.');
+      encodeURIComponent('Hola, quisiera una propuesta de cámaras solares 4G / postes de luz solares de Santana Security Services.');
     $$('.wa-link').forEach(function (a) { a.setAttribute('href', waHref); });
 
     /* ---------- NAV ---------- */
