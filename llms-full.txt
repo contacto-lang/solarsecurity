@@ -1,6 +1,6 @@
 # SolarSecurity.cl — información completa
 
-> Empresa chilena 100% online que instala cámaras de seguridad solares directamente en la propiedad del cliente, en la Región Metropolitana, Valparaíso, O'Higgins y Maule. La cotización es gratuita, a medida y se responde en menos de 24 horas.
+> Empresa chilena 100% online que instala cámaras de seguridad solares directamente en la propiedad del cliente, en la Región Metropolitana, Valparaíso, O'Higgins y Maule. La cotización es gratuita y a medida.
 
 Sitio: https://www.solarsecurity.cl/
 Resumen corto: https://www.solarsecurity.cl/llms.txt
@@ -37,7 +37,7 @@ Para: condominios, viñedos, fundos, parques industriales y loteos.
 
 ## Cómo funciona
 1. El cliente describe su propiedad por WhatsApp o formulario (comuna, tipo de terreno, qué quiere vigilar).
-2. Recibe una cotización con equipos, ubicación de cámaras y precio final en menos de 24 horas.
+2. Recibe una cotización con equipos, ubicación de cámaras y precio final.
 3. El equipo instala cámara y poste, verifica la señal y orienta el panel.
 4. Se deja la app configurada con alertas y se acompaña al cliente el primer mes.
 
@@ -53,7 +53,7 @@ No se realizan instalaciones fuera de estas cuatro regiones.
 ## Preguntas frecuentes
 
 ### ¿Cuánto cuesta instalar una cámara solar?
-Depende de la propiedad: cuántas cámaras se necesitan, si hay WiFi o se requiere 4G, la altura del poste y la distancia entre puntos. Cada instalación se cotiza gratis por separado; la respuesta llega en menos de 24 horas.
+Depende de la propiedad: cuántas cámaras se necesitan, si hay WiFi o se requiere 4G, la altura del poste y la distancia entre puntos. Cada instalación se cotiza gratis por separado.
 
 ### ¿Las cámaras solares funcionan sin WiFi ni electricidad?
 Sí. Tienen panel solar y batería, y conectividad 4G cuando no hay WiFi. La señal se verifica en el lugar antes de instalar.
