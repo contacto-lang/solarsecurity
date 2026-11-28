@@ -359,6 +359,7 @@
     .hs-bg { opacity: 0; transition: opacity 1.4s ease; }
     .hs-bg.is-on { opacity: 1; animation: hsZoom 9s ease-out both; }
     .hs-bg[data-slide="1"] { object-position: center 60%; }
+    .hs-bg[data-slide="3"] { object-position: 72% center; }   /* en celular se ve la cámara */
     @keyframes hsZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
     .hs-track { display: grid; width: 100%; justify-items: center; }
     .hs-slide {
@@ -833,7 +834,7 @@
         <img class="hero__img hs-bg" data-slide="2" src="https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&q=70&w=1200" srcset="https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&q=70&w=1800 1800w" sizes="100vw" alt="" loading="lazy" fetchpriority="low" decoding="async" width="1800" height="1200" />
         <!-- Opcional: URL de un video en data-src (se carga después de la página) -->
         <video class="hero__video" data-src="" muted loop playsinline preload="none" aria-hidden="true"></video>
-        <div class="hero__img hs-bg hs-bg--brand" data-slide="3" aria-hidden="true"></div>
+        <img class="hero__img hs-bg" data-slide="3" src="img/hero-contacto-1200.webp" srcset="img/hero-contacto-800.webp 800w, img/hero-contacto-1200.webp 1200w, img/hero-contacto-1800.webp 1800w" sizes="100vw" alt="" loading="lazy" fetchpriority="low" decoding="async" width="1800" height="1013" />
         <div class="hero__shade"></div>
       </div>
 
