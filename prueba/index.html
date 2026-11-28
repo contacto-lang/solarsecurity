@@ -325,7 +325,7 @@
       position: absolute; inset: 0;
       background:
         var(--noise),
-        radial-gradient(70% 60% at 50% 45%, rgba(7, 26, 51, .55), rgba(7, 26, 51, .85)),
+        radial-gradient(70% 60% at 50% 45%, rgba(7, 26, 51, .5), rgba(7, 26, 51, .78)),
         linear-gradient(180deg, rgba(7, 26, 51, .3), rgba(7, 26, 51, .1) 45%, rgba(7, 26, 51, .95));
     }
     .hero__orb { position: absolute; left: 50%; top: 56%; width: min(56rem, 130vw); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
@@ -354,6 +354,40 @@
     .quick-links svg { width: 1rem; height: 1rem; }
 
     .w { display: inline-block; }
+
+    /* Hero en rotación: fotos que se funden + textos que cambian */
+    .hs-bg { opacity: 0; transition: opacity 1.4s ease; }
+    .hs-bg.is-on { opacity: 1; animation: hsZoom 9s ease-out both; }
+    .hs-bg[data-slide="1"] { object-position: center 60%; }
+    @keyframes hsZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+    .hs-track { display: grid; width: 100%; justify-items: center; }
+    .hs-slide {
+      grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: inherit;
+      opacity: 0; visibility: hidden; transform: translateY(12px);
+      transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1), visibility 0s .8s;
+    }
+    .hero__content .hs-track { gap: 1.75rem; }
+    .hs-slide.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: .25s, .25s, 0s; }
+    .hs-slide .h-xl { max-width: 14ch; }
+    .hs-ctrl { display: flex; align-items: center; gap: .9rem; }
+    .hs-dots { display: flex; gap: .4rem; }
+    .hs-dot { width: 38px; height: 24px; display: grid; align-items: center; }
+    .hs-dot i { display: block; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .25); position: relative; overflow: hidden; }
+    .hs-dot i::after { content: ""; position: absolute; inset: 0; background: var(--sun); transform: scaleX(0); transform-origin: left; }
+    .hs-dot.is-done i::after { transform: scaleX(1); }
+    .hs-dot.is-on i::after { animation: hsBar var(--hs-ms, 7000ms) linear forwards; }
+    .is-paused .hs-dot.is-on i::after { animation-play-state: paused; }
+    @keyframes hsBar { to { transform: scaleX(1); } }
+    .hs-pause { width: 24px; height: 24px; position: relative; opacity: .4; transition: opacity .3s; }
+    .hs-pause:hover, .hs-pause:focus-visible { opacity: .9; }
+    .hs-pause::before, .hs-pause::after { content: ""; position: absolute; top: 8.5px; width: 1.5px; height: 7px; border-radius: 1px; background: #fff; }
+    .hs-pause::before { left: 9.5px; } .hs-pause::after { left: 13px; }
+    .hs-pause[aria-pressed="true"]::before { left: 10px; top: 8px; width: 0; height: 0; border-radius: 0; background: none; border-left: 6px solid #fff; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+    .hs-pause[aria-pressed="true"]::after { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .hs-bg.is-on { animation: none; }
+      .hs-dot.is-on i::after { animation: none; transform: scaleX(1); }
+    }
 
     /* Cabecera de sección */
     .head { max-width: 46rem; margin: 0 auto clamp(3rem, 6vw, 4.5rem); text-align: center; }
@@ -414,7 +448,7 @@
        SECTORES (banda oscura)
     ========================================================= */
     .sectors { position: relative; overflow: hidden; padding: clamp(5rem, 10vw, 8rem) 0; background: var(--bg); color: var(--white); }
-    .sectors__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .24; }
+    .sectors__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .2; }
     .sectors .container { position: relative; }
     .sectors .head .h1 { color: var(--white); }
     .sectors .head p { color: var(--muted); }
@@ -568,6 +602,9 @@
       .hero__content { gap: 1.1rem; margin-top: -4svh; }
       .hero__lead { font-size: .95rem; max-width: 30ch; }
       .hero__tag { height: 1.75rem; font-size: .65rem; padding: 0 .75rem; }
+      .hero__content .hs-track { gap: 1.1rem; }
+      .hs-dot { width: 26px; height: 20px; }
+      .hs-ctrl { gap: .6rem; }
       .hero__content .btn-row { justify-content: center; margin-top: .4rem; }
       .hero__bottom { bottom: 1.5rem; flex-direction: column; align-items: center; gap: 1rem; }
       .points { justify-content: center; gap: .35rem 1rem; font-size: .78rem; }
@@ -768,7 +805,9 @@
     <!-- ===================== HERO ===================== -->
     <section class="hero" id="inicio">
       <div class="hero__media">
-        <img class="hero__img" src="img/hero-santiago-1200.webp" srcset="img/hero-santiago-800.webp 800w, img/hero-santiago-1200.webp 1200w, img/hero-santiago-1800.webp 1800w" sizes="100vw" alt="" fetchpriority="high" decoding="async" width="1800" height="1196" />
+        <img class="hero__img hs-bg is-on" data-slide="0" src="img/hero-santiago-1200.webp" srcset="img/hero-santiago-800.webp 800w, img/hero-santiago-1200.webp 1200w, img/hero-santiago-1800.webp 1800w" sizes="100vw" alt="" fetchpriority="high" decoding="async" width="1800" height="1196" />
+        <img class="hero__img hs-bg" data-slide="1" src="img/sectores-vinedo-1600.webp" srcset="img/sectores-vinedo-800.webp 800w, img/sectores-vinedo-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1067" />
+        <img class="hero__img hs-bg" data-slide="2" src="https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&q=70&w=1200" srcset="https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&q=70&w=1800 1800w" sizes="100vw" alt="" loading="lazy" fetchpriority="low" decoding="async" width="1800" height="1200" />
         <!-- Opcional: URL de un video en data-src (se carga después de la página) -->
         <video class="hero__video" data-src="" muted loop playsinline preload="none" aria-hidden="true"></video>
         <div class="hero__shade"></div>
@@ -777,15 +816,37 @@
       <div class="hero__orb" aria-hidden="true"><div class="hero__orb-core" data-hero-orb></div></div>
 
       <div class="hero__fg">
-        <div class="container hero__content">
-          <span class="hero__tag" data-load><svg aria-hidden="true"><use href="#i-sun"/></svg>Soluciones solares</span>
-          <h1 class="h-xl" data-load>Seguridad que funciona <span class="sun">con el sol.</span></h1>
-          <p class="hero__lead" data-load>Cámaras solares y postes de luz solares para proteger e iluminar donde no llega la red eléctrica. Diseño, instalación y soporte en todo Chile.</p>
+        <div class="container hero__content" data-hs role="region" aria-roledescription="carrusel" aria-label="Presentación">
+          <div class="hs-track" data-load>
+            <div class="hs-slide is-on" data-slide="0" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+              <span class="hero__tag"><svg aria-hidden="true"><use href="#i-sun"/></svg>Soluciones solares</span>
+              <h1 class="h-xl">Seguridad que funciona <span class="sun">con el sol.</span></h1>
+              <p class="hero__lead">Cámaras solares y postes de luz solares para proteger e iluminar donde no llega la red eléctrica. Diseño, instalación y soporte en todo Chile.</p>
+            </div>
+            <div class="hs-slide" data-slide="1" role="group" aria-roledescription="diapositiva" aria-label="2 de 3" aria-hidden="true" inert>
+              <span class="hero__tag"><svg aria-hidden="true"><use href="#i-camera"/></svg>Cámaras solares</span>
+              <p class="h-xl hs-title">Protección donde <span class="sun">no llega la red.</span></p>
+              <p class="hero__lead">Panel y batería integrados: graban día y noche en parcelas, viñas, bodegas y deslindes, sin tirar cable.</p>
+            </div>
+            <div class="hs-slide" data-slide="2" role="group" aria-roledescription="diapositiva" aria-label="3 de 3" aria-hidden="true" inert>
+              <span class="hero__tag"><svg aria-hidden="true"><use href="#i-lamp"/></svg>Postes de luz solares</span>
+              <p class="h-xl hs-title">Luz que se <span class="sun">enciende sola.</span></p>
+              <p class="hero__lead">El panel carga de día y el poste ilumina accesos, caminos y estacionamientos cada noche. Sin zanjas ni cuenta de luz.</p>
+            </div>
+          </div>
           <div class="btn-row" data-load>
             <a href="#contacto" class="btn">Solicitar una propuesta
               <span class="btn__icon"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span>
             </a>
             <a href="#soluciones" class="btn btn--ghost btn--plain">Ver soluciones</a>
+          </div>
+          <div class="hs-ctrl" data-load>
+            <div class="hs-dots">
+              <button type="button" class="hs-dot is-on" data-go="0" aria-label="Ver diapositiva 1" aria-current="true"><i></i></button>
+              <button type="button" class="hs-dot" data-go="1" aria-label="Ver diapositiva 2"><i></i></button>
+              <button type="button" class="hs-dot" data-go="2" aria-label="Ver diapositiva 3"><i></i></button>
+            </div>
+            <button type="button" class="hs-pause" aria-pressed="false" aria-label="Pausar presentación"></button>
           </div>
         </div>
 
@@ -873,7 +934,7 @@
 
     <!-- ===================== SECTORES ===================== -->
     <section class="sectors" id="sectores">
-      <img class="sectors__bg" src="img/sectores-vinedo-1600.webp" srcset="img/sectores-vinedo-800.webp 800w, img/sectores-vinedo-1600.webp 1600w" sizes="100vw" alt="" data-fade loading="lazy" decoding="async" aria-hidden="true" />
+      <img class="sectors__bg" src="https://images.unsplash.com/photo-1772743227731-e16af7c8d85a?auto=format&fit=crop&q=55&w=1400" srcset="https://images.unsplash.com/photo-1772743227731-e16af7c8d85a?auto=format&fit=crop&q=55&w=700 700w, https://images.unsplash.com/photo-1772743227731-e16af7c8d85a?auto=format&fit=crop&q=55&w=1400 1400w" sizes="100vw" alt="" data-fade loading="lazy" decoding="async" aria-hidden="true" />
       <div class="container">
         <div class="head">
           <h2 class="h1" data-split>Para donde no llega la red.</h2>
@@ -1142,6 +1203,50 @@
       }, { threshold: .2 });
       revealEls.forEach(function (el) { ro.observe(el); });
     } else { revealEls.forEach(function (el) { el.classList.add('in'); }); }
+
+    /* ---------- HERO en rotación ---------- */
+    (function initHeroSlides() {
+      var root = $('[data-hs]');
+      if (!root) return;
+      var slides = $$('.hs-slide', root), bgs = $$('.hs-bg'), dots = $$('.hs-dot', root), pauseBtn = $('.hs-pause', root);
+      var MS = 7000, cur = 0, userPaused = reduceMotion, hoverPaused = false, offscreen = false;
+      root.style.setProperty('--hs-ms', MS + 'ms');
+
+      function show(n) {
+        cur = (n + slides.length) % slides.length;
+        slides.forEach(function (el, i) {
+          var on = i === cur;
+          el.classList.toggle('is-on', on);
+          if (on) { el.removeAttribute('aria-hidden'); el.removeAttribute('inert'); }
+          else { el.setAttribute('aria-hidden', 'true'); el.setAttribute('inert', ''); }
+        });
+        bgs.forEach(function (el) { el.classList.toggle('is-on', +el.dataset.slide === cur); });
+        dots.forEach(function (d, i) {
+          d.classList.remove('is-on');
+          d.classList.toggle('is-done', i < cur);
+          if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        });
+        void dots[cur].offsetWidth;          // reinicia la barra de progreso
+        dots[cur].classList.add('is-on');
+      }
+      function sync() { root.classList.toggle('is-paused', userPaused || hoverPaused || offscreen); }
+
+      // Avanza cuando termina la barra: así pausar y reanudar continúa desde donde iba
+      root.addEventListener('animationend', function (e) { if (e.animationName === 'hsBar') show(cur + 1); });
+      dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.dataset.go); }); });
+      pauseBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        pauseBtn.setAttribute('aria-pressed', String(userPaused));
+        pauseBtn.setAttribute('aria-label', userPaused ? 'Reanudar presentación' : 'Pausar presentación');
+        sync();
+      });
+      if (userPaused) { pauseBtn.setAttribute('aria-pressed', 'true'); pauseBtn.setAttribute('aria-label', 'Reanudar presentación'); }
+      root.addEventListener('focusin', function () { hoverPaused = true; sync(); });
+      root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { hoverPaused = false; sync(); } });
+      whenVisible($('.hero'), function (vis) { offscreen = !vis; sync(); });
+      window.addEventListener('load', function () { bgs.forEach(function (el) { el.loading = 'eager'; }); }, { once: true });
+      sync();
+    })();
 
     /* ---------- Galería de la cámara solar ---------- */
     $$('[data-gallery]').forEach(function (g) {
